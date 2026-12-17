@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#08080A" />
+<meta name="theme-color" content="#ECE7DD" />
 <title>AQUASCOUT — how it works, step by step</title>
 <meta name="description" content="A plain-language walkthrough of what AQUASCOUT does when it sees fire or smoke, in five steps." />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-light.png" media="(prefers-color-scheme: light)" />
@@ -13,19 +13,19 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/diagrams/chrome.css">
 <script>
 /* Set the ground before the first paint so the page never flashes the
    other theme on reload. */
-(function(){try{var t=localStorage.getItem('aq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var t='light';try{if(localStorage.getItem('aq-theme')==='dark')t='dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
 
 <style>
   :root{
-    --paper:#08080A; --paper-2:#0E0E13; --ink:#F4F4F7; --muted:#A6A6B2;
-    --soft:#74747F; --rule:rgba(255,255,255,.085); --rule-solid:rgba(255,255,255,.16);
-    --accent:#FF7A1A; --accent-tint:rgba(255,122,26,.13); --link:#FFB347;
+    --paper:#0B0C0F; --paper-2:#111318; --ink:#ECE9E2; --muted:#98A1A9;
+    --soft:#7E7A72; --rule:rgba(236,233,226,.13); --rule-solid:rgba(236,233,226,.30);
+    --accent:#FF5A1F; --accent-tint:rgba(255,90,31,.13); --link:#FF8A4D;
   }
   *{box-sizing:border-box}
   body{
@@ -60,7 +60,7 @@
     font-size:11px; letter-spacing:.24em; color:var(--soft);
     text-transform:uppercase; margin:0 0 12px;
   }
-  h1{font-family:"Instrument Serif",Georgia,serif; font-weight:400; letter-spacing:-.018em; line-height:1.08; font-size:38px; margin:0 0 12px; }
+  h1{font-family:"Archivo",Impact,sans-serif; font-weight:900; letter-spacing:-.015em; line-height:.95; text-transform:uppercase; font-size:clamp(30px,3.4vw,46px); margin:0 0 12px; }
   .lede{font-size:17px; line-height:1.6; color:var(--muted); margin:0 0 40px; max-width:64ch}
 
   /* ── steps ─────────────────────────────── */
@@ -81,7 +81,7 @@
   }
   .step.optional::before{background:var(--paper-2); color:var(--muted);
     border:1px dashed var(--rule-solid)}
-  .step h2{font-family:"Bricolage Grotesque",sans-serif; font-size:19px; margin:8px 0 6px; font-weight:650; letter-spacing:-.005em}
+  .step h2{font-family:"Archivo",Impact,sans-serif; font-size:19px; margin:8px 0 6px; font-weight:800; letter-spacing:.01em; text-transform:uppercase}
   .step p{margin:0; font-size:15px; line-height:1.62; color:var(--muted); max-width:62ch}
   .step p + p{margin-top:8px}
   .step code{
@@ -190,7 +190,7 @@
 <header class="aq-topbar">
   <div class="aq-topbar-inner">
     <a class="aq-brand" href="/" aria-label="AQUASCOUT home">
-      <img src="/mark-light.png" alt="" width="30" height="30" />
+      <img class="aq-md" src="/mark-ember.png" alt="" width="30" height="30" /><img class="aq-ml" src="/mark-light.png" alt="" width="30" height="30" />
       <span>AQUASCOUT</span>
     </a>
     <nav class="aq-nav" id="aqnav">
@@ -384,7 +384,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#08080A" />
+<meta name="theme-color" content="#ECE7DD" />
 <title>AQUASCOUT — how it works, step by step</title>
 <meta name="description" content="A plain-language walkthrough of what AQUASCOUT does when it sees fire or smoke, in five steps." />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-light.png" media="(prefers-color-scheme: light)" />
@@ -394,19 +394,19 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/diagrams/chrome.css">
 <script>
 /* Set the ground before the first paint so the page never flashes the
    other theme on reload. */
-(function(){try{var t=localStorage.getItem('aq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var t='light';try{if(localStorage.getItem('aq-theme')==='dark')t='dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
 
 <style>
   :root{
-    --paper:#08080A; --paper-2:#0E0E13; --ink:#F4F4F7; --muted:#A6A6B2;
-    --soft:#74747F; --rule:rgba(255,255,255,.085); --rule-solid:rgba(255,255,255,.16);
-    --accent:#FF7A1A; --accent-tint:rgba(255,122,26,.13); --link:#FFB347;
+    --paper:#0B0C0F; --paper-2:#111318; --ink:#ECE9E2; --muted:#98A1A9;
+    --soft:#7E7A72; --rule:rgba(236,233,226,.13); --rule-solid:rgba(236,233,226,.30);
+    --accent:#FF5A1F; --accent-tint:rgba(255,90,31,.13); --link:#FF8A4D;
   }
   *{box-sizing:border-box}
   body{
@@ -437,7 +437,7 @@
     font-size:11px; letter-spacing:.24em; color:var(--soft);
     text-transform:uppercase; margin:0 0 12px;
   }
-  h1{font-family:"Instrument Serif",Georgia,serif; font-weight:400; letter-spacing:-.018em; line-height:1.08; font-size:38px; margin:0 0 12px; }
+  h1{font-family:"Archivo",Impact,sans-serif; font-weight:900; letter-spacing:-.015em; line-height:.95; text-transform:uppercase; font-size:clamp(30px,3.4vw,46px); margin:0 0 12px; }
   .lede{font-size:17px; line-height:1.6; color:var(--muted); margin:0 0 40px; max-width:64ch}
 
   /* ── steps ─────────────────────────────── */
@@ -458,7 +458,7 @@
   }
   .step.optional::before{background:var(--paper-2); color:var(--muted);
     border:1px dashed var(--rule-solid)}
-  .step h2{font-family:"Bricolage Grotesque",sans-serif; font-size:19px; margin:8px 0 6px; font-weight:650; letter-spacing:-.005em}
+  .step h2{font-family:"Archivo",Impact,sans-serif; font-size:19px; margin:8px 0 6px; font-weight:800; letter-spacing:.01em; text-transform:uppercase}
   .step p{margin:0; font-size:15px; line-height:1.62; color:var(--muted); max-width:62ch}
   .step p + p{margin-top:8px}
   .step code{
@@ -567,7 +567,7 @@
 <header class="aq-topbar">
   <div class="aq-topbar-inner">
     <a class="aq-brand" href="/" aria-label="AQUASCOUT home">
-      <img src="/mark-light.png" alt="" width="30" height="30" />
+      <img class="aq-md" src="/mark-ember.png" alt="" width="30" height="30" /><img class="aq-ml" src="/mark-light.png" alt="" width="30" height="30" />
       <span>AQUASCOUT</span>
     </a>
     <nav class="aq-nav" id="aqnav">

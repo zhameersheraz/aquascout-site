@@ -1,4 +1,4 @@
-/* theme.js — dark by default, cream on request.
+/* theme.js — bone light by default, night-shift dark on request.
    The choice is remembered in localStorage and applied before the page
    paints, so there is no flash of the wrong ground on reload. */
 
@@ -9,7 +9,7 @@
   var root = document.documentElement;
 
   function current() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function apply(theme) {
@@ -18,19 +18,19 @@
 
     var btn = document.getElementById("themeToggle");
     if (btn) {
-      btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+      btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       btn.setAttribute("aria-label",
-        theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
     }
 
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#F6F1E7" : "#07070A");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0C0F" : "#ECE7DD");
   }
 
   var btn = document.getElementById("themeToggle");
   if (btn) {
     btn.addEventListener("click", function () {
-      apply(current() === "light" ? "dark" : "light");
+      apply(current() === "dark" ? "light" : "dark");
     });
     apply(current());
   }

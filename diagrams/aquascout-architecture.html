@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#08080A" />
+<meta name="theme-color" content="#ECE7DD" />
 <title>AQUASCOUT system architecture</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-light.png" media="(prefers-color-scheme: light)" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16-light.png" media="(prefers-color-scheme: light)" />
@@ -16,14 +16,14 @@
 <script>
 /* Set the ground before the first paint so the page never flashes the
    other theme on reload. */
-(function(){try{var t=localStorage.getItem('aq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var t='light';try{if(localStorage.getItem('aq-theme')==='dark')t='dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
 
 <style>
   :root{
-    --paper:#08080A; --paper-2:#0E0E13; --ink:#F4F4F7; --muted:#A6A6B2;
-    --soft:#74747F; --rule:rgba(255,255,255,.085); --rule-solid:rgba(255,255,255,.16);
-    --accent:#FF7A1A; --accent-tint:rgba(255,122,26,.13); --link:#FFB347;
+    --paper:#0B0C0F; --paper-2:#111318; --ink:#ECE9E2; --muted:#98A1A9;
+    --soft:#7E7A72; --rule:rgba(236,233,226,.13); --rule-solid:rgba(236,233,226,.30);
+    --accent:#FF5A1F; --accent-tint:rgba(255,90,31,.13); --link:#FF8A4D;
   }
   *{box-sizing:border-box}
   body{
@@ -61,7 +61,7 @@
     letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
     margin:0 0 10px;
   }
-  h1{font-family:"Instrument Serif",Georgia,serif; font-weight:400; letter-spacing:-.018em; line-height:1.08; font-size:40px; margin:0 0 12px; }
+  h1{font-family:"Archivo",Impact,sans-serif; font-weight:900; letter-spacing:-.015em; line-height:.95; text-transform:uppercase; font-size:clamp(30px,3.4vw,46px); margin:0 0 12px; }
   .sub{ margin:0 0 32px; font-size:16px; line-height:1.55; color:var(--muted); max-width:62ch }
   /* Scoped to .chart on purpose: a bare svg{width:100%} also caught the small
      inline icons in the page chrome and blew them up to full width. */
@@ -72,13 +72,13 @@
     display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
 <header class="aq-topbar">
   <div class="aq-topbar-inner">
     <a class="aq-brand" href="/" aria-label="AQUASCOUT home">
-      <img src="/mark-light.png" alt="" width="30" height="30" />
+      <img class="aq-md" src="/mark-ember.png" alt="" width="30" height="30" /><img class="aq-ml" src="/mark-light.png" alt="" width="30" height="30" />
       <span>AQUASCOUT</span>
     </a>
     <nav class="aq-nav" id="aqnav">

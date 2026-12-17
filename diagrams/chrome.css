@@ -6,30 +6,32 @@
    fight over body background, .wrap padding and .foot, so this
    file defines the site header and footer under their own class
    names instead. Same look as the main pages, zero cascade risk.
+
+   Tokens follow the "Detector" system: night-shift dark in :root,
+   bone light under html:not([data-theme="dark"]).
    ============================================================ */
 
 :root{
-  --aq-bg:      #08080A;
-  --aq-text:    #F4F4F7;
-  --aq-text-2:  #A6A6B2;
-  --aq-line:    rgba(255,255,255,.085);
-  --aq-line-2:  rgba(255,255,255,.16);
-  --aq-ember:   #FF7A1A;
-  --aq-ember-lo:#E2570A;
-  --aq-ember-hi:#FFB347;
-  --aq-panel:   #131319;
-  --aq-soft:    #74747F;
-  --aq-bg:      #08080A;
-  --aq-onbg:    rgba(255,255,255,.45);
-  --aq-onbg-2:  rgba(255,255,255,.80);
-  --aq-onbg-3:  rgba(255,255,255,.12);
-  --aq-onbg-4:  rgba(255,255,255,.26);
-  --aq-topbar:  rgba(8,8,10,.72);
-  --aq-menu:    #0A0A0E;
-  --aq-foot:    linear-gradient(180deg,#08080A,#0B0B10);
+  --aq-bg:      #0B0C0F;
+  --aq-text:    #ECE9E2;
+  --aq-text-2:  #98A1A9;
+  --aq-line:    rgba(236,233,226,.13);
+  --aq-line-2:  rgba(236,233,226,.30);
+  --aq-ember:   #FF5A1F;
+  --aq-ember-lo:#D9430F;
+  --aq-ember-hi:#FF8A4D;
+  --aq-panel:   #14161B;
+  --aq-soft:    #7E7A72;
+  --aq-onbg:    rgba(236,233,226,.45);
+  --aq-onbg-2:  rgba(236,233,226,.80);
+  --aq-onbg-3:  rgba(236,233,226,.12);
+  --aq-onbg-4:  rgba(236,233,226,.26);
+  --aq-topbar:  rgba(11,12,15,.86);
+  --aq-menu:    #0B0C0F;
+  --aq-foot:    linear-gradient(180deg,#0B0C0F,#16181D);
   --aq-mono:    "IBM Plex Mono", ui-monospace, monospace;
   --aq-sans:    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --aq-disp:    "Instrument Serif", "Times New Roman", Georgia, serif;
+  --aq-disp:    "Archivo", Impact, "Arial Black", sans-serif;
   --aq-maxw:    1560px;
 }
 
@@ -38,31 +40,35 @@
   background:var(--aq-topbar);
   backdrop-filter:blur(16px) saturate(1.5);
   -webkit-backdrop-filter:blur(16px) saturate(1.5);
-  border-bottom:1px solid var(--aq-line);
+  border-bottom:1.5px solid var(--aq-line-2);
 }
 .aq-topbar-inner{
   max-width:var(--aq-maxw); margin:0 auto;
   padding:0 clamp(20px, 4.4vw, 72px);
   display:flex; align-items:center; gap:20px;
-  height:68px;
+  height:66px;
 }
 .aq-brand{
   display:flex; align-items:center; gap:10px;
   text-decoration:none; margin-right:auto;
 }
 .aq-brand img{ width:28px; height:28px; }
+.aq-brand .aq-ml{ display:none; }
+html[data-theme="dark"] .aq-brand .aq-md{ display:none; }
+html[data-theme="dark"] .aq-brand .aq-ml{ display:block; }
 .aq-brand span{
   font-family:var(--aq-disp);
-  font-size:18px; letter-spacing:.04em; color:var(--aq-text);
+  font-weight:900;
+  font-size:20px; letter-spacing:.06em; color:var(--aq-text);
 }
-.aq-nav{ display:flex; gap:30px; }
+.aq-nav{ display:flex; gap:26px; }
 .aq-nav a{
   text-decoration:none;
   font-family:var(--aq-mono);
-  font-size:10.5px; font-weight:500;
-  letter-spacing:.2em; text-transform:uppercase;
+  font-size:11px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase;
   color:var(--aq-text-2);
-  padding:6px 0; border-bottom:1px solid transparent;
+  padding:6px 0; border-bottom:1.5px solid transparent;
   transition:color .18s, border-color .18s;
 }
 .aq-nav a:hover{ color:var(--aq-text); border-bottom-color:var(--aq-line-2); }
@@ -71,36 +77,36 @@
 .aq-cta{
   display:inline-flex; align-items:center; justify-content:center;
   text-decoration:none;
-  font-family:var(--aq-mono);
-  font-size:11px; font-weight:500;
-  letter-spacing:.16em; text-transform:uppercase;
+  font-family:var(--aq-disp);
+  font-size:13px; font-weight:800;
+  letter-spacing:.06em; text-transform:uppercase;
   white-space:nowrap;
-  padding:13px 22px; border-radius:2px;
+  padding:11px 16px 10px; border-radius:8px;
   background:var(--aq-ember);
-  color:#180800;
-  box-shadow:0 12px 30px -16px rgba(255,122,26,.9);
-  transition:transform .18s, background .18s;
+  color:#121214;
+  box-shadow:0 12px 30px -16px rgba(255,90,31,.9);
+  transition:transform .18s, background .18s, color .18s;
 }
-.aq-cta:hover{ transform:translateY(-2px); background:#FFAE63; }
+.aq-cta:hover{ transform:translateY(-1px); background:var(--aq-ember-hi); color:#121214; }
 
 .aq-burger{
   display:none;
   width:40px; height:40px; position:relative;
-  background:none; border:1px solid var(--aq-line-2);
-  border-radius:6px; cursor:pointer; padding:0;
+  background:none; border:1.5px solid var(--aq-line-2);
+  border-radius:8px; cursor:pointer; padding:0;
 }
 .aq-burger span{
-  position:absolute; left:11px; right:11px; height:1.5px;
+  position:absolute; left:10px; right:10px; top:50%; height:1.5px; margin-top:-.75px;
   background:var(--aq-text); transition:transform .22s, opacity .22s;
 }
-.aq-burger span:nth-child(1){ top:17px; }
-.aq-burger span:nth-child(2){ bottom:17px; }
-.aq-burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(3px) rotate(45deg); }
-.aq-burger[aria-expanded="true"] span:nth-child(2){ transform:translateY(-3px) rotate(-45deg); }
+.aq-burger span:nth-child(1){ transform:translateY(-4px); }
+.aq-burger span:nth-child(2){ transform:translateY(4px); }
+.aq-burger[aria-expanded="true"] span:nth-child(1){ transform:rotate(45deg); }
+.aq-burger[aria-expanded="true"] span:nth-child(2){ transform:rotate(-45deg); }
 
 .aq-foot{
   margin-top:48px;
-  border-top:1px solid var(--aq-line);
+  border-top:1.5px solid var(--aq-line-2);
   background:var(--aq-foot);
   padding:36px 0 44px;
 }
@@ -114,7 +120,8 @@
 .aq-foot-brand{
   display:flex; align-items:center; gap:10px;
   font-family:var(--aq-disp);
-  font-size:20px; letter-spacing:.03em; color:var(--aq-text);
+  font-weight:900;
+  font-size:20px; letter-spacing:.06em; color:var(--aq-text);
 }
 .aq-foot-brand img{ width:24px; height:24px; }
 .aq-foot-sub{
@@ -124,9 +131,9 @@
 .aq-foot-nav{ display:flex; flex-wrap:wrap; gap:10px 26px; }
 .aq-foot-nav a{
   font-family:var(--aq-mono);
-  font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--aq-text-2); text-decoration:none;
-  border-bottom:1px solid transparent;
+  border-bottom:1.5px solid transparent;
   transition:color .18s, border-color .18s;
 }
 .aq-foot-nav a:hover{ color:var(--aq-text); border-bottom-color:var(--aq-ember); }
@@ -135,12 +142,12 @@
    brand, matching the breakpoint style.css uses for the main pages. */
 @media (max-width:900px){
   .aq-nav{
-    position:absolute; top:66px; left:0; right:0;
+    position:absolute; top:100%; left:0; right:0;
     flex-direction:column; gap:0;
     /* Opaque for the same reason as the main pages: a translucent dropdown let
        the page headline read through between the links. */
-    background:#0A0A0D;
-    border-bottom:1px solid var(--aq-line);
+    background:var(--aq-menu);
+    border-bottom:1.5px solid var(--aq-line-2);
     box-shadow:0 24px 40px -20px rgba(0,0,0,.9);
     padding:8px 24px 16px;
     display:none;
@@ -151,57 +158,58 @@
   .aq-burger{ display:block; }
   .aq-foot-inner{ flex-direction:column; }
 }
-/* ── Light mode ─────────────────────────────────────────── */
 
-html[data-theme="light"]{
-  --aq-bg:      #F6F1E7;
-  --aq-text:    #191612;
-  --aq-text-2:  #4B433A;
-  --aq-line:    rgba(25,22,18,.13);
-  --aq-line-2:  rgba(25,22,18,.24);
-  --aq-ember:   #DB530B;
-  --aq-ember-lo:#B94007;
-  --aq-ember-hi:#B94007;
-  --aq-panel:   #FFFFFF;
-  --aq-soft:    #8B8274;
-  --aq-bg:      #F1EADD;
-  --aq-onbg:    rgba(25,22,18,.45);
-  --aq-onbg-2:  rgba(25,22,18,.80);
-  --aq-onbg-3:  rgba(25,22,18,.13);
-  --aq-onbg-4:  rgba(25,22,18,.26);
-  --aq-topbar:  rgba(246,241,231,.86);
-  --aq-menu:    #F6F1E7;
-  --aq-foot:    linear-gradient(180deg,#F1EADD,#EFE8DB);
+/* ── Light mode (the default: no data-theme, or data-theme="light") ── */
+
+html:not([data-theme="dark"]){
+  --aq-bg:      #ECE7DD;
+  --aq-text:    #121214;
+  --aq-text-2:  #33312D;
+  --aq-line:    rgba(18,18,20,.13);
+  --aq-line-2:  rgba(18,18,20,.26);
+  --aq-ember:   #D9430F;
+  --aq-ember-lo:#B8370A;
+  --aq-ember-hi:#B8370A;
+  --aq-panel:   #FAF7F1;
+  --aq-soft:    #5E5A53;
+  --aq-onbg:    rgba(18,18,20,.45);
+  --aq-onbg-2:  rgba(18,18,20,.80);
+  --aq-onbg-3:  rgba(18,18,20,.13);
+  --aq-onbg-4:  rgba(18,18,20,.26);
+  --aq-topbar:  rgba(236,231,221,.94);
+  --aq-menu:    #ECE7DD;
+  --aq-foot:    linear-gradient(180deg,#121214,#0B0C0F);
 
   /* the diagram pages keep their own token names for the page chrome */
-  --paper:      #F6F1E7;
-  --paper-2:    #EFE8DB;
-  --ink:        #191612;
-  --muted:      #4B433A;
-  --soft:       #8B8274;
-  --rule:       rgba(25,22,18,.13);
-  --rule-solid: rgba(25,22,18,.24);
-  --accent:     #DB530B;
-  --accent-tint:rgba(219,83,11,.10);
-  --link:       #B94007;
+  --paper:      #ECE7DD;
+  --paper-2:    #F5F1E8;
+  --ink:        #121214;
+  --muted:      #33312D;
+  --soft:       #5E5A53;
+  --rule:       rgba(18,18,20,.13);
+  --rule-solid: rgba(18,18,20,.26);
+  --accent:     #D9430F;
+  --accent-tint:rgba(255,90,31,.10);
+  --link:       #B8370A;
 
   color-scheme: light;
 }
-html[data-theme="light"] .aq-brand img{ filter:brightness(0) opacity(.88); }
+html:not([data-theme="dark"]) .aq-brand img{ filter:none; }
+html:not([data-theme="dark"]) .aq-foot-brand img{ filter:none; }
 
 /* The toggle, same mark as the main site. */
 .aq-theme-toggle{
   width:38px; height:38px;
   display:grid; place-content:center;
   background:none;
-  border:1px solid var(--aq-line-2);
+  border:1.5px solid var(--aq-line-2);
   border-radius:50%;
   color:var(--aq-text-2);
   cursor:pointer;
   transition:border-color .18s, color .18s, transform .18s;
 }
-.aq-theme-toggle:hover{ border-color:var(--aq-ember); color:var(--aq-ember); transform:translateY(-2px); }
+.aq-theme-toggle:hover{ border-color:var(--aq-ember); color:var(--aq-ember); transform:translateY(-1px); }
 .aq-theme-toggle svg{ width:17px; height:17px; }
 .aq-theme-toggle .ic-moon{ display:none; }
-html[data-theme="light"] .aq-theme-toggle .ic-sun{ display:none; }
-html[data-theme="light"] .aq-theme-toggle .ic-moon{ display:block; }
+html:not([data-theme="dark"]) .aq-theme-toggle .ic-sun{ display:none; }
+html:not([data-theme="dark"]) .aq-theme-toggle .ic-moon{ display:block; }

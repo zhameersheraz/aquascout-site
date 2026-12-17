@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>About — AQUASCOUT</title>
 <meta name="description" content="AQUASCOUT is a BSCS thesis project at Saint Columban College: on-device fire and smoke detection for Android, built on a custom YOLOv8n model." />
-<meta name="theme-color" content="#08080A" />
+<meta name="theme-color" content="#ECE7DD" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AQUASCOUT" />
@@ -23,11 +23,12 @@
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/style.css" /><script>
 /* Set the ground before the first paint so the page never flashes the
-   other theme on reload. */
-(function(){try{var t=localStorage.getItem('aq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+   other theme on reload, and flag that scripting is on (reveals only
+   hide when JS can bring them back). */
+(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('aq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
 </script>
 
 </head>
@@ -52,20 +53,22 @@
 <noscript><style>#boot{display:none}</style></noscript>
 
 <header class="topbar">
-  <div class="wrap topbar-inner">
+  <div class="wrap topbar-in">
     <a class="brand" href="/" aria-label="AQUASCOUT home">
-      <img class="brand-mark" src="/mark-light.png" alt="" width="28" height="28" />
-      <span class="brand-word">AQUASCOUT</span>
+      <img class="mark-dark" src="/mark-ember.png" alt="" width="30" height="30" />
+      <img class="mark-light" src="/mark-light.png" alt="" width="30" height="30" />
+      <span>AQUASCOUT</span>
     </a>
 
-    <nav class="topnav" id="topnav">
+    <nav class="nav" id="topnav">
       <a href="/#how">How it works</a>
       <a href="/#screens">The app</a>
+      <a href="/#does">What it does</a>
       <a href="/about" aria-current="page">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
 
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/>
       </svg>
@@ -73,7 +76,7 @@
         <path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/>
       </svg>
     </button>
-    <a class="btn btn-ember" href="https://play.google.com/store/apps/details?id=com.scc.aquascout" target="_blank" rel="noopener">Get it on Play</a>
+    <a class="btn btn-solid btn-sm" href="https://play.google.com/store/apps/details?id=com.scc.aquascout" target="_blank" rel="noopener">Get it on Play</a>
 
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="topnav">
       <span></span><span></span>
@@ -187,36 +190,40 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <div class="foot-l">
-      <span class="foot-brand"><img src="/mark-light.png" alt="" width="24" height="24" /> AQUASCOUT</span>
-      <span class="foot-sub">On-device fire and smoke detection for Android. Built at Saint Columban College, Pagadian City.</span>
-    </div>
-
-    <div>
-      <p class="foot-h">Product</p>
-      <nav class="foot-nav">
-        <a href="/#how">How it works</a>
-        <a href="/#screens">The app</a>
-        <a href="/#does">What it does</a>
-        <a href="/#get">Get it on Play</a>
-      </nav>
-    </div>
-
-    <div>
-      <p class="foot-h">Project</p>
-      <nav class="foot-nav">
-        <a href="/about">About</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/diagrams/aquascout-architecture">Architecture</a>
-      </nav>
-    </div>
-
-    <div>
-      <p class="foot-h">Contact</p>
-      <nav class="foot-nav">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label="AQUASCOUT home">
+          <img src="/mark-light.png" alt="" width="26" height="26" />
+          <span>AQUASCOUT</span>
+        </a>
+        <p class="foot-about">On-device fire and smoke detection for Android. Built at Saint Columban College, Pagadian City.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#screens">The app</a></li>
+          <li><a href="/#does">What it does</a></li>
+          <li><a href="/#get">Get it on Play</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/diagrams/aquascout-architecture">Architecture</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
         <a class="foot-mail" href="mailto:zhameersheraztampugao@gmail.com">zhameersheraztampugao@gmail.com</a>
-      </nav>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Saint Columban College</span>
+      <span>Pagadian City, Philippines</span>
     </div>
   </div>
 </footer>
